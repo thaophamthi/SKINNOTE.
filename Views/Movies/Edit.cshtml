@@ -1,0 +1,254 @@
+
+@model _89251020140_PhamThiThao.Models.Movie
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+
+    var imagePath = Model.PicturePath;
+
+    if (!string.IsNullOrWhiteSpace(imagePath)
+        && !imagePath.StartsWith("/")
+        && !imagePath.StartsWith("~/"))
+    {
+        imagePath = "~/images/" + imagePath;
+    }
+}
+
+<div class="container py-3">
+
+    <div class="mb-4">
+        <div class="text-uppercase mb-2" style="font-size: 11px; letter-spacing: 2px; color: #82977d; font-weight: 700;">
+            SKINNOTE PRODUCT MANAGEMENT
+        </div>
+
+        <h2 class="mb-1" style="font-size: 23px; font-weight: 700;">
+            Chỉnh sửa sản phẩm
+        </h2>
+
+        <p class="text-muted mb-0" style="font-size: 13px;">
+            Cập nhật thông tin và hình ảnh sản phẩm trong cửa hàng.
+        </p>
+    </div>
+
+    <form asp-action="Edit" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="ID" />
+        <input type="hidden" asp-for="PicturePath" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-4">
+
+            <!-- Product information -->
+            <div class="col-lg-8">
+
+                <div class="card border-0 mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+                            <h5 class="mb-1" style="font-size: 15px; font-weight: 700;">
+                                Thông tin cơ bản
+                            </h5>
+
+                            <p class="text-muted mb-0" style="font-size: 12px;">
+                                Thông tin nhận diện và mô tả sản phẩm.
+                            </p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">
+                                Tên sản phẩm
+                            </label>
+
+                            <input asp-for="Title"
+                                   class="form-control"
+                                   placeholder="Nhập tên sản phẩm" />
+
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Summary" class="form-label">
+                                Mô tả sản phẩm
+                            </label>
+
+                            <textarea asp-for="Summary"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Nhập thông tin mô tả sản phẩm..."></textarea>
+
+                            <span asp-validation-for="Summary" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-0">
+                            <label asp-for="ReleaseDate" class="form-label">
+                                Ngày phát hành
+                            </label>
+
+                            <input asp-for="ReleaseDate"
+                                   type="date"
+                                   class="form-control" />
+
+                            <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Category and price -->
+                <div class="card border-0 mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+                            <h5 class="mb-1" style="font-size: 15px; font-weight: 700;">
+                                Phân loại và giá bán
+                            </h5>
+
+                            <p class="text-muted mb-0" style="font-size: 12px;">
+                                Thiết lập nhóm sản phẩm và thông tin thương mại.
+                            </p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Genre" class="form-label">
+                                Mã phân loại (Genre)
+                            </label>
+
+                            <input asp-for="Genre" class="form-control" />
+
+                            <span asp-validation-for="Genre" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="GenreID" class="form-label">
+                                Danh mục sản phẩm
+                            </label>
+
+                            <select asp-for="GenreID"
+                                    class="form-select"
+                                    asp-items="ViewBag.GenreID">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+
+                            <span asp-validation-for="GenreID" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Price" class="form-label">
+                                Giá bán (VNĐ)
+                            </label>
+
+                            <input asp-for="Price"
+                                   type="number"
+                                   class="form-control"
+                                   placeholder="Nhập giá sản phẩm" />
+
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-0">
+                            <label asp-for="Rated" class="form-label">
+                                Đánh giá sản phẩm
+                            </label>
+
+                            <input asp-for="Rated"
+                                   class="form-control"
+                                   placeholder="Nhập thông tin đánh giá" />
+
+                            <span asp-validation-for="Rated" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Product image -->
+            <div class="col-lg-4">
+
+                <div class="card border-0 mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4">
+
+                        <h5 class="mb-1" style="font-size: 15px; font-weight: 700;">
+                            Hình ảnh sản phẩm
+                        </h5>
+
+                        <p class="text-muted mb-3" style="font-size: 12px;">
+                            Xem ảnh hiện tại hoặc tải ảnh mới lên.
+                        </p>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.PicturePath))
+                        {
+                            <div class="d-flex justify-content-center align-items-center mb-3"
+                                 style="background: #f5f7f3; border-radius: 12px; padding: 15px; min-height: 220px;">
+
+                                <img src="@Url.Content(imagePath)"
+                                     alt="@Model.Title"
+                                     style="width: 100%; height: 210px; object-fit: contain;" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="d-flex flex-column justify-content-center align-items-center mb-3"
+                                 style="background: #f5f7f3; border-radius: 12px; min-height: 220px; color: #82977d;">
+                                <span style="font-size: 35px;">✿</span>
+                                <span style="font-size: 12px;">Chưa có hình ảnh</span>
+                            </div>
+                        }
+
+                        <div class="mb-2">
+                            <label asp-for="PictureUpload" class="form-label">
+                                Chọn hình ảnh mới
+                            </label>
+
+                            <input asp-for="PictureUpload"
+                                   type="file"
+                                   class="form-control"
+                                   accept="image/*" />
+
+                            <span asp-validation-for="PictureUpload" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-text">
+                            Nếu không chọn ảnh mới, hệ thống sẽ sử dụng ảnh hiện tại.
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card border-0" style="border-radius: 16px; background: #edf2eb;">
+                    <div class="card-body p-3">
+                        <div style="font-size: 13px; font-weight: 700; color: #586f53;">
+                            Lưu ý
+                        </div>
+
+                        <p class="mb-0 mt-2" style="font-size: 12px; color: #687568; line-height: 1.8;">
+                            Kiểm tra thông tin trước khi lưu. Các thay đổi sẽ được cập nhật vào sản phẩm hiện tại.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex flex-wrap gap-2 mt-2 mb-4">
+            <button type="submit" class="btn btn-primary">
+                Lưu thay đổi
+            </button>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Quay lại cửa hàng
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

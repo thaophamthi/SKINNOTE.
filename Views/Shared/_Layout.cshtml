@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SKINNOTE</title>
+
+    <script type="importmap"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_89251020140_PhamThiThao.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --sage: #82977d;
+            --sage-dark: #526b4d;
+            --sage-light: #edf2eb;
+            --cream: #fbf8f3;
+            --dark: #303a32;
+            --muted: #747e73;
+            --border: #e5e9e1;
+            --terracotta: #df927b;
+            --peach: #f4d6a0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* NAVBAR */
+        .skinnote-navbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 13px 0;
+            box-shadow: 0 3px 16px rgba(48, 58, 50, .055);
+        }
+
+        .skinnote-navbar > .container {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .skinnote-brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--sage-dark) !important;
+            white-space: nowrap;
+            margin-right: 0;
+            line-height: 1.25;
+        }
+
+        .skinnote-tagline {
+            display: block;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* SEARCH */
+        .skinnote-navbar .navbar-collapse {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .skinnote-search {
+            flex: 0 1 350px;
+            width: 350px;
+            max-width: 350px;
+            margin: 0 25px 0 35px;
+        }
+
+        .skinnote-search-box {
+            display: flex;
+            align-items: center;
+            background: #f6f7f2;
+            border: 1.5px solid #e4e9df;
+            border-radius: 30px;
+            padding: 4px 5px 4px 15px;
+            transition: all .2s ease;
+        }
+
+        .skinnote-search-box:focus-within {
+            border-color: var(--sage);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(101, 124, 96, .10);
+        }
+
+        .skinnote-search-icon {
+            font-size: 19px;
+            color: var(--sage-dark);
+            margin-right: 8px;
+        }
+
+        .skinnote-search-input {
+            width: 100%;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 12px;
+            padding: 9px 0;
+        }
+
+        .skinnote-search-input::placeholder {
+            color: #929b90;
+        }
+
+        .skinnote-search-button {
+            border: none;
+            border-radius: 25px;
+            background: var(--sage-dark);
+            color: #fff;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: all .2s ease;
+        }
+
+        .skinnote-search-button:hover {
+            background: var(--terracotta);
+        }
+
+        /* MAIN MENU */
+        .skinnote-main-menu,
+        .skinnote-account {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .skinnote-main-menu {
+            margin-left: 0;
+            flex-shrink: 0;
+        }
+
+        .skinnote-navbar .nav-link {
+            color: var(--dark) !important;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px 10px !important;
+            white-space: nowrap;
+            transition: color .2s ease;
+        }
+
+        .skinnote-navbar .nav-link:hover {
+            color: var(--terracotta) !important;
+        }
+
+        /* CART AND ACCOUNT */
+        .skinnote-account {
+            margin-left: auto;
+            padding-left: 13px;
+            border-left: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .skinnote-navbar .skinnote-cart-link {
+            background: var(--sage-light);
+            color: var(--sage-dark) !important;
+            border-radius: 25px;
+            padding: 10px 14px !important;
+            font-weight: 800;
+            margin: 0 4px;
+        }
+
+        .skinnote-navbar .skinnote-cart-link:hover {
+            background: var(--peach);
+            color: #604c32 !important;
+        }
+
+        .skinnote-account form {
+            margin: 0;
+        }
+
+        .skinnote-account button.nav-link {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .skinnote-navbar .navbar-toggler {
+            border-color: var(--border);
+        }
+
+        .skinnote-navbar .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(101, 124, 96, .15);
+        }
+
+        /* MAIN */
+        .skinnote-main {
+            flex: 1;
+            width: 100%;
+            padding-top: 35px;
+            padding-bottom: 60px;
+        }
+
+        /* FOOTER */
+        .skinnote-footer {
+            background: #eaf0e7;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            padding: 30px 0;
+            margin-top: auto;
+            font-size: 12px;
+        }
+
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--sage-dark);
+            letter-spacing: 1.5px;
+            margin-bottom: 7px;
+        }
+
+        a {
+            transition: all .2s ease;
+        }
+
+        /* LAPTOP */
+        @@media (max-width: 1199px) and (min-width: 992px) {
+            .skinnote-search {
+                flex-basis: 270px;
+                width: 270px;
+                max-width: 270px;
+                margin-left: 20px;
+                margin-right: 12px;
+            }
+
+            .skinnote-navbar .nav-link {
+                padding-left: 7px !important;
+                padding-right: 7px !important;
+                font-size: 11px;
+            }
+
+            .skinnote-account {
+                padding-left: 8px;
+            }
+        }
+
+        /* TABLET AND MOBILE */
+        @@media (max-width: 991px) {
+            .skinnote-navbar > .container {
+                flex-wrap: wrap;
+            }
+
+            .skinnote-navbar .navbar-collapse {
+                flex-basis: 100%;
+                flex-grow: 1;
+                padding-top: 15px;
+            }
+
+            .skinnote-search {
+                flex: 1;
+                width: 100%;
+                max-width: none;
+                margin: 8px 0 14px;
+            }
+
+            .skinnote-main-menu,
+            .skinnote-account {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                margin-left: 0;
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .skinnote-account {
+                border-top: 1px solid var(--border);
+                padding-top: 8px;
+                margin-top: 8px;
+            }
+
+            .skinnote-navbar .nav-link {
+                padding: 10px 8px !important;
+            }
+
+            .skinnote-navbar .skinnote-cart-link {
+                margin: 3px 0;
+            }
+
+            .skinnote-main {
+                padding-top: 25px;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .skinnote-brand {
+                font-size: 21px;
+            }
+
+            .skinnote-main {
+                padding-top: 22px;
+            }
+
+            .skinnote-search-button {
+                padding: 9px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg skinnote-navbar">
+            <div class="container">
+
+                <a class="navbar-brand skinnote-brand"
+                   asp-area=""
+                   asp-controller="Movies"
+                   asp-action="Index">
+                    SKINNOTE
+                    <span class="skinnote-tagline">YOUR SKINCARE JOURNAL</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#skinnoteNavbar"
+                        aria-controls="skinnoteNavbar"
+                        aria-expanded="false"
+                        aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="skinnoteNavbar">
+
+                    <!-- SEARCH -->
+                    <form class="skinnote-search"
+                          asp-controller="Movies"
+                          asp-action="Index"
+                          method="get">
+
+                        <div class="skinnote-search-box">
+                            <span class="skinnote-search-icon">⌕</span>
+
+                            <input type="search"
+                                   name="searchString"
+                                   value="@ViewBag.SearchString"
+                                   class="skinnote-search-input"
+                                   placeholder="Tìm sản phẩm, thương hiệu..."
+                                   aria-label="Tìm kiếm sản phẩm" />
+
+                            <button type="submit" class="skinnote-search-button">
+                                Tìm kiếm
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- MAIN MENU -->
+                    <ul class="navbar-nav skinnote-main-menu">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Movies"
+                               asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Genres"
+                               asp-action="Index">
+                                Danh mục
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- CART AND ACCOUNT -->
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container skinnote-main">
+        @RenderBody()
+    </main>
+
+    <footer class="skinnote-footer">
+        <div class="container text-center">
+            <div class="footer-brand">SKINNOTE</div>
+
+            <p class="mb-2">
+                Your Skincare Journal – Take care of your skin, naturally.
+            </p>
+
+            <div>
+                &copy; @DateTime.Now.Year - MSSV: 89251020140 - PHẠM THỊ THẢO
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

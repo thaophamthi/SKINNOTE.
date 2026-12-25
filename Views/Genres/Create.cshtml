@@ -1,0 +1,75 @@
+
+@model _89251020140_PhamThiThao.Models.Genre
+
+@{
+    ViewData["Title"] = "Thêm danh mục";
+}
+
+<div class="container py-3">
+
+    <div class="mb-4">
+        <div class="text-uppercase mb-2" style="font-size: 11px; letter-spacing: 2px; color: #82977d; font-weight: 700;">
+            SKINNOTE COLLECTION
+        </div>
+
+        <h2 class="mb-1" style="font-size: 23px; font-weight: 700;">
+            Thêm danh mục mới
+        </h2>
+
+        <p class="text-muted mb-0" style="font-size: 13px;">
+            Tạo nhóm danh mục để sắp xếp các sản phẩm chăm sóc da.
+        </p>
+    </div>
+
+    <div class="card border-0" style="max-width: 650px; border-radius: 16px;">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <span style="font-size: 21px; color: #71876b;">✿</span>
+                <span style="font-size: 15px; font-weight: 700;">
+                    Thông tin danh mục
+                </span>
+            </div>
+
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-4">
+                    <label asp-for="Name" class="form-label">
+                        Tên danh mục
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Ví dụ: Sữa rửa mặt" />
+
+                    <span asp-validation-for="Name" class="text-danger"></span>
+
+                    <div class="form-text mt-2">
+                        Nhập tên nhóm sản phẩm bạn muốn tạo.
+                    </div>
+                </div>
+
+                <hr style="border-color: #e7ece4;" />
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Tạo danh mục
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Hủy và quay lại
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

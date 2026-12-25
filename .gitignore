@@ -1,0 +1,12 @@
+appsettings.json
+appsettings.Development.json
+app.db
+bin/
+obj/
+.vs/
+publish/
+publish_slim/
+publish_windows/
+*.zip
+*.user
+*.suo

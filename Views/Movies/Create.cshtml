@@ -1,0 +1,233 @@
+
+@model _89251020140_PhamThiThao.Models.Movie
+
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<div class="container py-3">
+
+    <div class="mb-4">
+        <div class="text-uppercase mb-2" style="font-size: 11px; letter-spacing: 2px; color: #82977d; font-weight: 700;">
+            SKINNOTE PRODUCT MANAGEMENT
+        </div>
+
+        <h2 class="mb-1" style="font-size: 23px; font-weight: 700;">
+            Thêm sản phẩm mới
+        </h2>
+
+        <p class="text-muted mb-0" style="font-size: 13px;">
+            Bổ sung sản phẩm chăm sóc da vào cửa hàng SKINNOTE.
+        </p>
+    </div>
+
+    <form asp-action="Create" enctype="multipart/form-data">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-4">
+
+            <!-- Product information -->
+            <div class="col-lg-8">
+
+                <div class="card border-0 mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+                            <h5 class="mb-1" style="font-size: 15px; font-weight: 700;">
+                                Thông tin cơ bản
+                            </h5>
+
+                            <p class="text-muted mb-0" style="font-size: 12px;">
+                                Nhập tên và thông tin mô tả sản phẩm.
+                            </p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">
+                                Tên sản phẩm
+                            </label>
+
+                            <input asp-for="Title"
+                                   class="form-control"
+                                   placeholder="Ví dụ: CeraVe Hydrating Cleanser" />
+
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Summary" class="form-label">
+                                Mô tả sản phẩm
+                            </label>
+
+                            <textarea asp-for="Summary"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Nhập thông tin mô tả sản phẩm..."></textarea>
+
+                            <span asp-validation-for="Summary" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-0">
+                            <label asp-for="ReleaseDate" class="form-label">
+                                Ngày phát hành
+                            </label>
+
+                            <input asp-for="ReleaseDate"
+                                   type="date"
+                                   class="form-control" />
+
+                            <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Category and price -->
+                <div class="card border-0 mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4">
+
+                        <div class="mb-4">
+                            <h5 class="mb-1" style="font-size: 15px; font-weight: 700;">
+                                Phân loại và giá bán
+                            </h5>
+
+                            <p class="text-muted mb-0" style="font-size: 12px;">
+                                Thiết lập danh mục và thông tin thương mại.
+                            </p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Genre" class="form-label">
+                                Mã phân loại (Genre)
+                            </label>
+
+                            <input asp-for="Genre" class="form-control" />
+
+                            <span asp-validation-for="Genre" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="GenreID" class="form-label">
+                                Danh mục sản phẩm
+                            </label>
+
+                            <select asp-for="GenreID"
+                                    class="form-select"
+                                    asp-items="ViewBag.GenreID">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+
+                            <span asp-validation-for="GenreID" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Price" class="form-label">
+                                Giá bán (VNĐ)
+                            </label>
+
+                            <input asp-for="Price"
+                                   type="number"
+                                   class="form-control"
+                                   placeholder="Nhập giá sản phẩm" />
+
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-0">
+                            <label asp-for="Rated" class="form-label">
+                                Đánh giá sản phẩm
+                            </label>
+
+                            <input asp-for="Rated"
+                                   class="form-control"
+                                   placeholder="Nhập thông tin đánh giá" />
+
+                            <span asp-validation-for="Rated" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Product image -->
+            <div class="col-lg-4">
+
+                <div class="card border-0 mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4">
+
+                        <h5 class="mb-1" style="font-size: 15px; font-weight: 700;">
+                            Hình ảnh sản phẩm
+                        </h5>
+
+                        <p class="text-muted mb-3" style="font-size: 12px;">
+                            Tải hình ảnh đại diện cho sản phẩm.
+                        </p>
+
+                        <div class="d-flex flex-column justify-content-center align-items-center mb-3"
+                             style="background: #f5f7f3; border-radius: 12px; min-height: 220px; color: #82977d;">
+
+                            <span style="font-size: 38px;">✿</span>
+
+                            <span style="font-size: 12px; color: #788278;">
+                                Hình ảnh xem trước sẽ xuất hiện sau khi tạo.
+                            </span>
+                        </div>
+
+                        <div class="mb-2">
+                            <label asp-for="PictureUpload" class="form-label">
+                                Chọn hình ảnh
+                            </label>
+
+                            <input asp-for="PictureUpload"
+                                   type="file"
+                                   class="form-control"
+                                   accept="image/*" />
+
+                            <span asp-validation-for="PictureUpload" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-text">
+                            Chọn ảnh sản phẩm từ thiết bị của bạn.
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card border-0" style="border-radius: 16px; background: #edf2eb;">
+                    <div class="card-body p-3">
+                        <div style="font-size: 13px; font-weight: 700; color: #586f53;">
+                            Lưu ý
+                        </div>
+
+                        <p class="mb-0 mt-2" style="font-size: 12px; color: #687568; line-height: 1.8;">
+                            Vui lòng kiểm tra thông tin và hình ảnh trước khi tạo sản phẩm mới.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex flex-wrap gap-2 mt-2 mb-4">
+            <button type="submit" class="btn btn-primary">
+                Tạo sản phẩm
+            </button>
+
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Quay lại cửa hàng
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

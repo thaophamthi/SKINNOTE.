@@ -1,0 +1,61 @@
+
+@model _89251020140_PhamThiThao.Models.Genre
+
+@{
+    ViewData["Title"] = "Chi tiết danh mục";
+}
+
+<div class="container py-3">
+
+    <div class="mb-4">
+        <div class="text-uppercase mb-2" style="font-size: 11px; letter-spacing: 2px; color: #82977d; font-weight: 700;">
+            SKINNOTE COLLECTION
+        </div>
+
+        <h2 class="mb-1" style="font-size: 23px; font-weight: 700;">
+            Chi tiết danh mục
+        </h2>
+
+        <p class="text-muted mb-0" style="font-size: 13px;">
+            Thông tin chi tiết về nhóm sản phẩm.
+        </p>
+    </div>
+
+    <div class="card border-0" style="max-width: 650px; border-radius: 16px;">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="d-flex align-items-center justify-content-center"
+                     style="width: 52px; height: 52px; border-radius: 14px; background: #edf2eb; color: #657c60; font-size: 24px;">
+                    ✿
+                </div>
+
+                <div>
+                    <div class="text-muted mb-1" style="font-size: 12px;">
+                        Tên danh mục
+                    </div>
+
+                    <div style="font-size: 17px; font-weight: 700; color: #354137;">
+                        @Model.Name
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border-color: #e7ece4;" />
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model?.ID"
+                   class="btn btn-primary">
+                    Chỉnh sửa danh mục
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Quay lại danh sách
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

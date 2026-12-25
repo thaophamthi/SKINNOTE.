@@ -1,0 +1,317 @@
+
+/* =========================================
+   SKINNOTE - GLOBAL DESIGN SYSTEM
+   Modern Clean | Sage Green
+========================================= */
+
+:root {
+    --sn-primary: #71876b;
+    --sn-primary-dark: #586f53;
+    --sn-primary-light: #edf2eb;
+
+    --sn-background: #fbfcf9;
+    --sn-surface: #ffffff;
+    --sn-surface-soft: #f5f7f3;
+
+    --sn-text: #354137;
+    --sn-text-secondary: #788278;
+    --sn-border: #e7ece4;
+
+    --sn-radius: 12px;
+    --sn-radius-lg: 18px;
+
+    --sn-shadow: 0 5px 20px rgba(45, 65, 45, 0.06);
+    --sn-shadow-hover: 0 12px 28px rgba(45, 65, 45, 0.10);
+}
+
+/* GLOBAL */
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--sn-background);
+    color: var(--sn-text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    color: var(--sn-primary-dark);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: var(--sn-primary);
+}
+
+/* HEADINGS */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--sn-text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+p, span, label, input, textarea, select, button, table {
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* BUTTONS */
+
+.btn {
+    border-radius: 9px;
+    padding: 9px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--sn-primary);
+    border-color: var(--sn-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    color: #fff;
+    background: var(--sn-primary-dark);
+    border-color: var(--sn-primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    color: var(--sn-primary-dark);
+    border-color: var(--sn-primary);
+}
+
+.btn-outline-primary:hover {
+    color: #fff;
+    background: var(--sn-primary);
+    border-color: var(--sn-primary);
+}
+
+.btn-secondary {
+    color: #fff;
+    background: #879287;
+    border-color: #879287;
+}
+
+.btn-danger {
+    border-radius: 9px;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(113, 135, 107, 0.16);
+}
+
+/* FORM CONTROLS */
+
+.form-control,
+.form-select {
+    min-height: 43px;
+    border: 1px solid var(--sn-border);
+    border-radius: 9px;
+    background-color: #fff;
+    color: var(--sn-text);
+    font-size: 13px;
+    padding: 10px 13px;
+}
+
+.form-control::placeholder {
+    color: #a1aaa0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sn-primary);
+    background: #fff;
+    color: var(--sn-text);
+}
+
+textarea.form-control {
+    min-height: 110px;
+}
+
+.form-label,
+label {
+    color: #566456;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-check-input:checked {
+    background-color: var(--sn-primary);
+    border-color: var(--sn-primary);
+}
+
+.form-text {
+    color: var(--sn-text-secondary);
+    font-size: 12px;
+}
+
+.text-danger,
+.field-validation-error {
+    font-size: 12px;
+}
+
+/* CARDS */
+
+.card {
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius-lg);
+    background: var(--sn-surface);
+    box-shadow: var(--sn-shadow);
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--sn-surface-soft);
+    border-bottom: 1px solid var(--sn-border);
+    color: var(--sn-text);
+    font-weight: 600;
+    padding: 14px 18px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* TABLES */
+
+.table {
+    color: var(--sn-text);
+    font-size: 13px;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: var(--sn-primary-light);
+    color: var(--sn-primary-dark);
+    border-bottom: 1px solid var(--sn-border);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 13px 15px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    border-color: var(--sn-border);
+    padding: 13px 15px;
+}
+
+.table tbody tr:hover {
+    background: #f8faf6;
+}
+
+/* ALERTS */
+
+.alert {
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    font-size: 13px;
+    padding: 13px 17px;
+}
+
+/* BADGES */
+
+.badge {
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+/* PAGINATION */
+
+.page-link {
+    color: var(--sn-primary-dark);
+    border-color: var(--sn-border);
+    font-size: 13px;
+}
+
+.page-link:hover {
+    color: var(--sn-primary-dark);
+    background: var(--sn-primary-light);
+}
+
+.page-item.active .page-link {
+    background: var(--sn-primary);
+    border-color: var(--sn-primary);
+}
+
+/* DROPDOWN */
+
+.dropdown-menu {
+    border: 1px solid var(--sn-border);
+    border-radius: 10px;
+    box-shadow: var(--sn-shadow);
+    padding: 7px;
+}
+
+.dropdown-item {
+    color: var(--sn-text);
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 9px 12px;
+}
+
+.dropdown-item:hover {
+    color: var(--sn-primary-dark);
+    background: var(--sn-primary-light);
+}
+
+/* IMAGES */
+
+img {
+    max-width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        font-size: 13px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .btn {
+        font-size: 12px;
+        padding: 8px 13px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}

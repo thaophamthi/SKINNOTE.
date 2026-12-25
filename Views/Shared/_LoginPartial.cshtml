@@ -1,0 +1,60 @@
+﻿
+@using Microsoft.AspNetCore.Identity
+@using _89251020140_PhamThiThao.Models
+@using _89251020140_PhamThiThao.Extension
+
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav align-items-lg-center skinnote-account">
+
+    <li class="nav-item">
+        <a class="nav-link skinnote-cart-link"
+           asp-controller="Movies"
+           asp-action="Cart">
+            <span>♡</span> Giỏ hàng
+        </a>
+    </li>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area="Identity"
+               asp-page="/Account/Manage/Index"
+               title="Quản lý tài khoản">
+                Xin chào, @User.Identity?.Name!
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <form asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Movies", new { area = "" })"
+                  method="post">
+                <button type="submit" class="nav-link btn btn-link">
+                    Đăng xuất
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Đăng ký
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Đăng nhập
+            </a>
+        </li>
+    }
+
+</ul>

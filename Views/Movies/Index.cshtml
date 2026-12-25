@@ -1,0 +1,842 @@
+@model IEnumerable<_89251020140_PhamThiThao.Models.Movie>
+
+@{
+    ViewData["Title"] = "SKINNOTE";
+
+    var products = Model?.ToList()
+        ?? new List<_89251020140_PhamThiThao.Models.Movie>();
+
+    var categories = ViewBag.Genres as IEnumerable<_89251020140_PhamThiThao.Models.Genre>
+        ?? new List<_89251020140_PhamThiThao.Models.Genre>();
+
+    var searchString = ViewBag.SearchString as string;
+}
+
+<style>
+    .skinnote-page {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        color: #303a32;
+    }
+
+    .skinnote-page * {
+        box-sizing: border-box;
+    }
+
+    /* HERO */
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(120deg, #e2ebdc, #fbf0e7 55%, #f3d8cc);
+        border-radius: 26px;
+        padding: 65px 55px;
+        margin-bottom: 50px;
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        background: rgba(130, 151, 125, .17);
+        right: 5%;
+        top: -140px;
+    }
+
+    .hero-section::after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: rgba(223, 146, 123, .22);
+        right: 25%;
+        bottom: -155px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: #fff;
+        color: #526b4d;
+        border-radius: 30px;
+        padding: 10px 17px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.7px;
+        margin-bottom: 20px;
+    }
+
+    .hero-title {
+        font-size: clamp(30px, 4vw, 48px);
+        font-weight: 800;
+        line-height: 1.35;
+        letter-spacing: -1.5px;
+        margin-bottom: 18px;
+        color: #304332;
+    }
+
+    .hero-title span {
+        color: #68845f;
+    }
+
+    .hero-description {
+        color: #58675a;
+        font-size: 14px;
+        line-height: 1.9;
+        max-width: 480px;
+        margin-bottom: 26px;
+        font-weight: 500;
+    }
+
+    .hero-button {
+        display: inline-block;
+        background: #526b4d;
+        color: #fff;
+        text-decoration: none;
+        padding: 14px 25px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 800;
+        transition: all .25s ease;
+    }
+
+    .hero-button:hover {
+        background: #3e563b;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .hero-decoration {
+        position: absolute;
+        right: 10%;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1;
+        width: 220px;
+        height: 220px;
+        border: 2px solid rgba(82, 107, 77, .35);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #68845f;
+        font-size: 75px;
+        font-weight: 800;
+    }
+
+    /* SECTION HEADING */
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .section-eyebrow {
+        color: #bd765e;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .section-title {
+        font-size: 25px;
+        font-weight: 800;
+        color: #303b32;
+        margin: 0;
+    }
+
+    .section-description {
+        font-size: 13px;
+        color: #69766a;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    /* CATEGORY */
+    .category-section {
+        margin-bottom: 50px;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .category-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: #fff;
+        border: 1px solid #e4e9df;
+        border-radius: 17px;
+        padding: 22px;
+        min-height: 110px;
+        text-decoration: none;
+        transition: all .25s ease;
+        box-shadow: 0 5px 18px rgba(48, 65, 48, .035);
+    }
+
+    .category-item:hover {
+        transform: translateY(-5px);
+        border-color: #d6a38e;
+        box-shadow: 0 12px 28px rgba(60, 80, 55, .10);
+    }
+
+    .category-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: #e7eee3;
+        color: #526b4d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        flex-shrink: 0;
+    }
+
+    .category-item:nth-child(2) .category-icon {
+        background: #f9e9e2;
+        color: #bd765e;
+    }
+
+    .category-item:nth-child(3) .category-icon {
+        background: #fbf0d9;
+        color: #a78032;
+    }
+
+    .category-name {
+        font-size: 16px;
+        font-weight: 800;
+        color: #405342;
+        line-height: 1.5;
+    }
+
+    .category-subtitle {
+        font-size: 13px;
+        color: #737f74;
+        margin-top: 6px;
+        font-weight: 500;
+    }
+
+    .category-arrow {
+        margin-left: auto;
+        color: #82977d;
+        font-size: 22px;
+    }
+
+    /* PRODUCT SECTION */
+    .product-section {
+        margin-bottom: 40px;
+    }
+
+    .product-count {
+        font-size: 12px;
+        color: #fff;
+        background: #526b4d;
+        padding: 10px 15px;
+        border-radius: 30px;
+        white-space: nowrap;
+        font-weight: 800;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 23px;
+        align-items: stretch;
+    }
+
+    .product-card {
+        background: #fff;
+        border: 1px solid #e8ece5;
+        border-radius: 19px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 35px rgba(48, 65, 48, .12);
+    }
+
+    .product-image-wrapper {
+        height: 250px;
+        background: #f6f7f1;
+        margin: 12px 12px 0;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .product-image {
+        width: 90%;
+        height: 90%;
+        object-fit: contain;
+        object-position: center;
+        transition: transform .35s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.06);
+    }
+
+    .product-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #fff;
+        color: #526b4d;
+        border-radius: 20px;
+        padding: 7px 10px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .5px;
+    }
+
+    /* PRODUCT CONTENT */
+    .product-content {
+        padding: 17px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .product-category {
+        font-size: 12px;
+        color: #bd765e;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        margin-bottom: 7px;
+    }
+
+    .product-name {
+        color: #354237;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.45;
+        margin: 0 0 8px;
+    }
+
+    .product-summary {
+        color: #69766a;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0 0 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .product-rating {
+        color: #d4a64c;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .product-rating span {
+        color: #737f74;
+        font-size: 12px;
+        font-weight: 600;
+        margin-left: 5px;
+    }
+
+    .product-price {
+        font-size: 22px;
+        font-weight: 800;
+        color: #526b4d;
+        margin-bottom: 12px;
+        white-space: nowrap;
+    }
+
+    /* PRODUCT BUTTONS */
+    .product-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: auto;
+    }
+
+    .product-buy,
+    .product-buy-now {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 43px;
+        border-radius: 9px;
+        padding: 9px 7px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        text-align: center;
+        transition: all .2s ease;
+        white-space: nowrap;
+    }
+
+    .product-buy {
+        background: #e7eee3;
+        color: #405b3b;
+        border: 1px solid #dce7d6;
+    }
+
+    .product-buy:hover {
+        background: #d5e2cf;
+        color: #354b31;
+    }
+
+    .product-buy-now {
+        background: #df927b;
+        color: #fff;
+        border: 1px solid #df927b;
+    }
+
+    .product-buy-now:hover {
+        background: #c97962;
+        border-color: #c97962;
+        color: #fff;
+    }
+
+    .product-admin {
+        display: flex;
+        gap: 15px;
+        padding-top: 11px;
+        margin-top: 11px;
+        border-top: 1px dashed #e3e9df;
+    }
+
+    .product-admin a {
+        color: #737f74;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .product-admin a:hover {
+        color: #526b4d;
+        text-decoration: underline;
+    }
+
+    /* EMPTY STATE */
+    .empty-products {
+        background: #f6f7f1;
+        border: 1px dashed #bdcbb7;
+        border-radius: 18px;
+        padding: 50px 20px;
+        text-align: center;
+        color: #68845f;
+        grid-column: 1 / -1;
+    }
+
+    .empty-products h3 {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .empty-products p {
+        font-size: 14px;
+        color: #69766a;
+    }
+
+    .back-to-products {
+        display: inline-block;
+        margin-top: 12px;
+        color: #526b4d;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .back-to-products:hover {
+        color: #bd765e;
+    }
+
+    /* BRAND MESSAGE */
+    .brand-note {
+        background: linear-gradient(110deg, #e7eee3, #fbede6);
+        border-radius: 20px;
+        padding: 34px 25px;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .brand-note h3 {
+        color: #526b4d;
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 11px;
+    }
+
+    .brand-note p {
+        color: #58675a;
+        font-size: 13px;
+        line-height: 1.9;
+        margin: 0 auto;
+        max-width: 600px;
+    }
+
+    /* TABLET */
+    @@media (max-width: 992px) {
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero-decoration {
+            right: 5%;
+            width: 160px;
+            height: 160px;
+            font-size: 55px;
+        }
+    }
+
+    /* MOBILE */
+    @@media (max-width: 650px) {
+        .hero-section {
+            padding: 40px 24px;
+            min-height: 300px;
+        }
+
+        .hero-decoration {
+            opacity: .12;
+            right: -30px;
+        }
+
+        .hero-content {
+            max-width: 100%;
+        }
+
+        .category-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .category-item {
+            padding: 17px;
+            min-height: 95px;
+        }
+
+        .category-name {
+            font-size: 15px;
+        }
+
+        .category-subtitle {
+            font-size: 12px;
+        }
+
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .product-image-wrapper {
+            height: 175px;
+            margin: 8px 8px 0;
+        }
+
+        .product-content {
+            padding: 12px;
+        }
+
+        .product-category {
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            line-height: 1.45;
+            margin-bottom: 7px;
+        }
+
+        .product-summary {
+            font-size: 11px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .product-rating {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .product-rating span {
+            font-size: 10px;
+            display: block;
+            margin: 3px 0 0;
+        }
+
+        .product-price {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .product-actions {
+            grid-template-columns: 1fr;
+            gap: 7px;
+        }
+
+        .product-buy,
+        .product-buy-now {
+            min-height: 39px;
+            font-size: 11px;
+        }
+
+        .product-admin {
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .product-admin a {
+            font-size: 9px;
+        }
+
+        .section-title {
+            font-size: 21px;
+        }
+
+        .brand-note {
+            padding: 25px 18px;
+        }
+    }
+</style>
+
+<div class="skinnote-page">
+
+    <!-- HERO BANNER -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-label">YOUR SKINCARE JOURNAL</div>
+
+            <h1 class="hero-title">
+                Lắng nghe làn da.<br />
+                <span>Yêu thương chính mình.</span>
+            </h1>
+
+            <p class="hero-description">
+                Khám phá những sản phẩm chăm sóc da được lựa chọn
+                để đồng hành cùng bạn trên hành trình nuôi dưỡng
+                làn da khỏe mạnh và rạng rỡ mỗi ngày.
+            </p>
+
+            <a href="#san-pham" class="hero-button">
+                Khám phá sản phẩm &rarr;
+            </a>
+        </div>
+
+        <div class="hero-decoration">S.</div>
+    </section>
+
+    <!-- CATEGORY SECTION -->
+    <section class="category-section">
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">EXPLORE BY CATEGORY</div>
+                <h2 class="section-title">Chăm sóc da theo nhu cầu</h2>
+                <p class="section-description">
+                    Lựa chọn sản phẩm phù hợp với làn da của bạn.
+                </p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            @foreach (var category in categories)
+            {
+                <a asp-controller="Movies"
+                   asp-action="Index"
+                   asp-route-genreId="@category.ID"
+                   class="category-item">
+
+                    <div class="category-icon">✿</div>
+
+                    <div>
+                        <div class="category-name">@category.Name</div>
+                        <div class="category-subtitle">
+                            Khám phá sản phẩm
+                        </div>
+                    </div>
+
+                    <div class="category-arrow">›</div>
+                </a>
+            }
+        </div>
+    </section>
+
+    <!-- PRODUCT SECTION -->
+    <section class="product-section" id="san-pham">
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">THE SKINNOTE COLLECTION</div>
+
+                <h2 class="section-title">
+                    @if (!string.IsNullOrWhiteSpace(searchString))
+                    {
+                        <span>Kết quả tìm kiếm</span>
+                    }
+                    else
+                    {
+                        <span>Sản phẩm dành cho bạn</span>
+                    }
+                </h2>
+
+                <p class="section-description">
+                    @if (!string.IsNullOrWhiteSpace(searchString))
+                    {
+                        <span>Từ khóa: "@searchString"</span>
+                    }
+                    else
+                    {
+                        <span>Những lựa chọn chăm sóc da được yêu thích.</span>
+                    }
+                </p>
+            </div>
+
+            <div class="product-count">
+                @products.Count sản phẩm
+            </div>
+        </div>
+
+        <div class="product-grid">
+            @if (products.Any())
+            {
+                @foreach (var item in products)
+                {
+                    <article class="product-card">
+
+                        <div class="product-image-wrapper">
+                            <span class="product-tag">SKINNOTE SELECT</span>
+
+                            <img src="@item.PicturePath"
+                                 alt="@item.Title"
+                                 class="product-image"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+                        </div>
+
+                        <div class="product-content">
+
+                            <div class="product-category">
+                                @(item.GenreObj?.Name ?? "Chăm sóc da")
+                            </div>
+
+                            <h3 class="product-name">
+                                @item.Title
+                            </h3>
+
+                            <p class="product-summary">
+                                @item.Summary
+                            </p>
+
+                            <div class="product-rating">
+                                ★★★★★
+                                <span>Đánh giá: @item.Rated</span>
+                            </div>
+
+                            <div class="product-price">
+                                @item.Price.ToString("N0") ₫
+                            </div>
+
+                            <div class="product-actions">
+                                <a class="product-buy"
+                                   asp-controller="Movies"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@item.ID">
+                                    + Thêm vào giỏ
+                                </a>
+
+                                <a class="product-buy-now"
+                                   asp-controller="Movies"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@item.ID"
+                                   asp-route-buyNow="true">
+                                    Mua ngay →
+                                </a>
+                            </div>
+
+                            <div class="product-admin">
+                                <a asp-controller="Movies"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.ID">
+                                    Chỉnh sửa
+                                </a>
+
+                                <a asp-controller="Movies"
+                                   asp-action="Details"
+                                   asp-route-id="@item.ID">
+                                    Chi tiết
+                                </a>
+
+                                <a asp-controller="Movies"
+                                   asp-action="Delete"
+                                   asp-route-id="@item.ID">
+                                    Xóa
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+                }
+            }
+            else
+            {
+                <div class="empty-products">
+                    <div style="font-size: 35px;">✿</div>
+
+                    <h3>Không tìm thấy sản phẩm</h3>
+
+                    <p>
+                        @if (!string.IsNullOrWhiteSpace(searchString))
+                        {
+                            <span>Không có sản phẩm phù hợp với từ khóa "@searchString".</span>
+                        }
+                        else
+                        {
+                            <span>Danh mục này hiện chưa có sản phẩm. Hãy khám phá các sản phẩm khác nhé.</span>
+                        }
+                    </p>
+
+                    <a asp-controller="Movies"
+                       asp-action="Index"
+                       class="back-to-products">
+                        Xem tất cả sản phẩm →
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- BRAND MESSAGE -->
+    <section class="brand-note">
+        <h3>SKINNOTE – Your Skincare Journal</h3>
+
+        <p>
+            Chăm sóc da không chỉ là một thói quen,
+            mà còn là cách bạn dành thời gian yêu thương chính mình.
+            Hãy bắt đầu hành trình ấy cùng SKINNOTE.
+        </p>
+    </section>
+
+</div>
